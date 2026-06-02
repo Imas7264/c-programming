@@ -1,0 +1,17 @@
+Before compiling:
+set INCLUDE=%MSMPI_INC%;%INCLUDE%
+set LIB=%MSMPI_LIB64%;%LIB%
+
+
+For compiling:
+cl Test.c msmpi.lib
+
+
+For executing:
+mpiexec -n 4 Test.exe // mpiexec -n <No. of processes> Test.exe
+
+
+Alternate commands for compiling directly:
+cl Test.c /I"C:\Program Files (x86)\Microsoft SDKs\MPI\Include" /link /LIBPATH:"C:\Program Files (x86)\Microsoft SDKs\MPI\Lib\x64" msmpi.lib
+cl Test.c /I"%MSMPI_INC%" /link /LIBPATH:"%MSMPI_LIB64%" msmpi.lib
+
